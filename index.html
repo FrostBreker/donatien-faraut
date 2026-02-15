@@ -1,0 +1,2956 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donatien FARAUT — Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio de Donatien FARAUT — Développeur logiciel spécialisé en Go, JavaScript/TypeScript et Java. API, applications de bureau et modding Minecraft."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 0 0% 9%;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 14.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14.9%;
+        --input: 0 0% 14.9%;
+        --ring: 0 0% 83.1%;
+        --radius: 0.75rem;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: hsl(var(--background) / 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid hsl(var(--border));
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 4rem;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .nav-logo {
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: hsl(var(--foreground));
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: hsl(var(--muted-foreground));
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: hsl(var(--foreground));
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 4rem;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+      }
+
+      .hero-text h1 span {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-text p {
+        font-size: 1.125rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0 0 2rem 0;
+        max-width: 500px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        border: none;
+      }
+
+      .btn-primary {
+        background: hsl(var(--primary));
+        color: hsl(var(--primary-foreground));
+      }
+
+      .btn-primary:hover {
+        background: hsl(var(--primary) / 0.9);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: hsl(var(--foreground));
+        border: 1px solid hsl(var(--border));
+      }
+
+      .btn-outline:hover {
+        background: hsl(var(--accent));
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+
+      .stat {
+        text-align: left;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: hsl(var(--foreground));
+      }
+
+      .stat-label {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .avatar-container {
+        position: relative;
+      }
+
+      .avatar {
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 0 80px rgba(102, 126, 234, 0.3);
+      }
+
+      img.avatar {
+        object-fit: cover;
+        display: block;
+      }
+
+      .avatar-fallback {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .avatar-ring {
+        position: absolute;
+        inset: -20px;
+        border: 2px dashed hsl(var(--border));
+        border-radius: 50%;
+        animation: spin 20s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Section Styles */
+      section {
+        padding: 6rem 0;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-badge {
+        display: inline-block;
+        padding: 0.375rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: hsl(var(--muted-foreground));
+        background: hsl(var(--secondary));
+        border-radius: 9999px;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0 0 1rem 0;
+        letter-spacing: -0.02em;
+      }
+
+      .section-description {
+        font-size: 1.125rem;
+        color: hsl(var(--muted-foreground));
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Mods Section */
+      .mods-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .mod-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mod-card:hover {
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        transform: translateY(-4px);
+      }
+
+      .mod-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid hsl(var(--border));
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .mod-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: calc(var(--radius) / 2);
+        flex-shrink: 0;
+        object-fit: cover;
+        /* border: 1px solid hsl(var(--border)); */
+      }
+
+      .mod-content {
+        flex: 1;
+      }
+
+      .mod-card h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem 0;
+      }
+
+      .mod-card p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .mod-stats {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+        font-size: 0.75rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .mod-stat {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .mod-footer {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: auto;
+      }
+
+      .mod-links {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .mod-link {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        border-radius: calc(var(--radius) - 0.25rem);
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.2s;
+        border: 1px solid hsl(var(--border));
+        color: hsl(var(--foreground));
+      }
+
+      .mod-link:hover {
+        background: hsl(var(--accent));
+      }
+
+      .mod-platforms {
+        display: flex;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid hsl(var(--border));
+      }
+
+      .platform-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        text-decoration: none;
+        color: hsl(var(--foreground));
+        border: 1px solid hsl(var(--border));
+        border-radius: calc(var(--radius) - 0.25rem);
+        transition: all 0.2s;
+      }
+
+      .platform-link:hover {
+        background: hsl(var(--secondary));
+        border-color: hsl(var(--muted-foreground) / 0.5);
+      }
+
+      .mods-platforms {
+        text-align: center;
+      }
+
+      .mods-platforms-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: hsl(var(--foreground));
+      }
+
+      .mods-platforms-links {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .skill-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        padding: 2rem;
+        transition: all 0.3s;
+      }
+
+      .skill-card:hover {
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        transform: translateY(-2px);
+      }
+
+      .skill-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .skill-card h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem 0;
+      }
+
+      .skill-card p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .skill-tag {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        background: hsl(var(--secondary));
+        color: hsl(var(--secondary-foreground));
+        border-radius: 9999px;
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+
+      .project-card:hover {
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        transform: translateY(-4px);
+      }
+
+      .project-card.featured {
+        grid-column: span 2;
+      }
+
+      .project-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid hsl(var(--border));
+      }
+
+      .project-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .project-status {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-weight: 500;
+      }
+
+      .project-status.active {
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+      }
+
+      .project-status.archived {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+      }
+
+      .project-date {
+        font-size: 0.75rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .project-card h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem 0;
+      }
+
+      .project-card p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      .project-footer {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .project-tech span {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        background: hsl(var(--secondary));
+        color: hsl(var(--secondary-foreground));
+        border-radius: 9999px;
+      }
+
+      .project-stats {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .project-link {
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        transition: color 0.2s;
+      }
+
+      .project-link:hover {
+        color: #667eea;
+      }
+
+      .project-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      /* Experience Section */
+      .experience-list {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .experience-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 2rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid hsl(var(--border));
+      }
+
+      .experience-date {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .experience-content h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+      }
+
+      .experience-content .company {
+        color: #667eea;
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+      }
+
+      .experience-content p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+      }
+
+      /* Open Source Section */
+      .opensource-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .opensource-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .opensource-card:hover {
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        transform: translateY(-2px);
+      }
+
+      .opensource-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .opensource-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+      }
+
+      .opensource-header h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+      }
+
+      .opensource-lang {
+        font-size: 0.75rem;
+        padding: 0.125rem 0.5rem;
+        background: hsl(var(--secondary));
+        color: hsl(var(--secondary-foreground));
+        border-radius: 9999px;
+      }
+
+      .opensource-card p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0 0 1rem 0;
+        flex-grow: 1;
+      }
+
+      .opensource-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .opensource-link:hover {
+        color: #667eea;
+      }
+
+      .opensource-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+      }
+
+      .github-stars-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: hsl(var(--muted-foreground));
+        background: hsl(var(--secondary));
+        border: 1px solid hsl(var(--border));
+        border-radius: calc(var(--radius) - 2px);
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .github-stars-badge:hover {
+        background: hsl(var(--accent));
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        color: hsl(var(--foreground));
+      }
+
+      .github-stars-badge svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+      }
+
+      .github-stars-badge .stars-count {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Professional Experience Section */
+      .pro-experience-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .pro-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pro-card:hover {
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        transform: translateY(-2px);
+      }
+
+      .pro-card-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .pro-card-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        object-fit: contain;
+        background: hsl(var(--secondary));
+        padding: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      .pro-card-info h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+      }
+
+      .pro-card-company {
+        font-size: 0.875rem;
+        color: #667eea;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        text-decoration: none;
+        display: block;
+        transition: color 0.2s;
+      }
+
+      a.pro-card-company:hover {
+        color: #764ba2;
+        text-decoration: underline;
+      }
+
+      .pro-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .pro-card-badge {
+        font-size: 0.7rem;
+        padding: 0.125rem 0.5rem;
+        background: hsl(var(--secondary));
+        color: hsl(var(--secondary-foreground));
+        border-radius: 9999px;
+      }
+
+      .pro-card-badge.type {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .pro-card p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+        line-height: 1.6;
+        flex-grow: 1;
+      }
+
+      .pro-card-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 1rem;
+      }
+
+      .pro-card-skill {
+        font-size: 0.7rem;
+        padding: 0.125rem 0.5rem;
+        background: hsl(var(--secondary));
+        color: hsl(var(--muted-foreground));
+        border-radius: 9999px;
+      }
+
+      /* Education Section */
+      .education-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .education-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: all 0.3s;
+        text-align: center;
+      }
+
+      .education-card:hover {
+        border-color: hsl(var(--muted-foreground) / 0.3);
+        transform: translateY(-2px);
+      }
+
+      .education-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        object-fit: contain;
+        margin: 0 auto 1rem;
+        background: hsl(var(--secondary));
+        padding: 0.75rem;
+      }
+
+      .education-card h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem 0;
+      }
+
+      .education-card .degree {
+        font-size: 0.875rem;
+        color: #667eea;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+
+      .education-card .dates {
+        font-size: 0.8rem;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.5rem;
+      }
+
+      .education-card .mention {
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 9999px;
+        margin-top: 0.5rem;
+      }
+
+      /* Contact Section */
+      .contact-section {
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1) 0%,
+          rgba(118, 75, 162, 0.1) 100%
+        );
+        border-radius: var(--radius);
+        padding: 4rem;
+        text-align: center;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      /* Footer */
+      footer {
+        padding: 2rem 0;
+        border-top: 1px solid hsl(var(--border));
+        text-align: center;
+      }
+
+      footer p {
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-text p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+        }
+
+        .hero-stats {
+          justify-content: center;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card.featured {
+          grid-column: span 1;
+        }
+
+        .mods-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .opensource-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .experience-item {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+
+        .pro-experience-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .education-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+
+        .avatar {
+          width: 200px;
+          height: 200px;
+          font-size: 5rem;
+        }
+
+        .hero-stats {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .stat {
+          text-align: center;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .experience-item {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+
+        .contact-section {
+          padding: 2rem 1rem;
+        }
+
+        .contact-links {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .mod-header {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .mod-logo {
+          margin-bottom: 1rem;
+        }
+
+        .pro-card-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .pro-card-logo {
+          width: 40px;
+          height: 40px;
+        }
+
+        .pro-card-meta {
+          flex-direction: column;
+          gap: 0.375rem;
+        }
+
+        .pro-card-skills {
+          justify-content: flex-start;
+        }
+
+        .education-card {
+          padding: 1.25rem;
+        }
+
+        .education-logo {
+          width: 56px;
+          height: 56px;
+        }
+      }
+
+      /* SVG Icons inline */
+      .icon {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      /* Language Toggle System */
+      .lang-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: hsl(var(--secondary));
+        border-radius: var(--radius);
+        padding: 0.25rem;
+      }
+
+      .lang-toggle button {
+        background: transparent;
+        border: none;
+        color: hsl(var(--muted-foreground));
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.375rem 0.625rem;
+        border-radius: calc(var(--radius) - 2px);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .lang-toggle button:hover {
+        color: hsl(var(--foreground));
+      }
+
+      .lang-toggle button.active {
+        background: hsl(var(--background));
+        color: hsl(var(--foreground));
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Language visibility */
+      body.lang-fr .lang-en,
+      body.lang-en .lang-fr {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body class="lang-fr">
+    <!-- Navigation -->
+    <nav>
+      <div class="container nav-content">
+        <div class="nav-left">
+          <a href="#" class="nav-logo">Donatien FARAUT</a>
+          <div class="lang-toggle">
+            <button id="btn-fr" class="active">FR</button>
+            <button id="btn-en">EN</button>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#about"
+            ><span class="lang-fr">À propos</span
+            ><span class="lang-en">About</span></a
+          >
+          <a href="#experience"
+            ><span class="lang-fr">Parcours</span
+            ><span class="lang-en">Journey</span></a
+          >
+          <a href="#work"
+            ><span class="lang-fr">Expériences</span
+            ><span class="lang-en">Experience</span></a
+          >
+          <a href="#education"
+            ><span class="lang-fr">Formation</span
+            ><span class="lang-en">Education</span></a
+          >
+          <a href="#skills"
+            ><span class="lang-fr">Compétences</span
+            ><span class="lang-en">Skills</span></a
+          >
+          <a href="#projects"
+            ><span class="lang-fr">Projets</span
+            ><span class="lang-en">Projects</span></a
+          >
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>
+              <span class="lang-fr">Salut, je suis</span
+              ><span class="lang-en">Hi, I'm</span> <span>Donatien FARAUT</span>
+            </h1>
+            <p>
+              <span class="lang-fr"
+                >Passionné de Software Engineering, étudiant à l'EFREI Paris. Je
+                construis des API et des applications web. Spécialisé en Go,
+                TypeScript et Java.</span
+              ><span class="lang-en"
+                >Passionate about Software Engineering, student at EFREI Paris.
+                I build APIs and web applications. Specialized in Go,
+                TypeScript, Java.</span
+              >
+            </p>
+            <div class="hero-buttons">
+              <a
+                href="https://github.com/FrostBreker"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/donatien-faraut"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="stat-value">90+</div>
+                <div class="stat-label">
+                  <span class="lang-fr">Dépôts GitHub</span
+                  ><span class="lang-en">GitHub Repos</span>
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">150K+</div>
+                <div class="stat-label">
+                  <span class="lang-fr">Téléchargements de mods</span
+                  ><span class="lang-en">Mod Downloads</span>
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">5+</div>
+                <div class="stat-label">
+                  <span class="lang-fr">Années d'expérience</span
+                  ><span class="lang-en">Years of Experience</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="avatar-container">
+              <div class="avatar-ring"></div>
+              <img
+                class="avatar"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                alt="Donatien FARAUT profile picture"
+                src="https://media.licdn.com/dms/image/v2/D4E03AQEuiyHlT6a_qg/profile-displayphoto-scale_200_200/B4EZmGQe_LIQAY-/0/1758894092716?e=1770854400&v=beta&t=G7Y2bVx00Bi7AZOoNSFRl0P-hmBZ3hLB5sTKmfqyEv8"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+              <div class="avatar avatar-fallback" aria-hidden="true">DF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge"
+            ><span class="lang-fr">Parcours</span
+            ><span class="lang-en">Journey</span></span
+          >
+          <h2 class="section-title">
+            <span class="lang-fr">Mon Évolution</span
+            ><span class="lang-en">My Evolution</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Du premier code à la création de projets utilisés par des
+              milliers de personnes.</span
+            ><span class="lang-en"
+              >From first code to creating projects used by thousands of
+              people.</span
+            >
+          </p>
+        </div>
+        <div class="experience-list">
+          <div class="experience-item">
+            <div class="experience-date">2016 — 2018</div>
+            <div class="experience-content">
+              <h3>
+                <span class="lang-fr">Premiers Pas en Programmation</span
+                ><span class="lang-en">First Steps in Programming</span>
+              </h3>
+              <p class="company">Visual Basic & C#</p>
+              <p>
+                <span class="lang-fr"
+                  >Découverte de la programmation à 10 ans avec Visual Basic.
+                  Création de petits programmes et interfaces graphiques.
+                  Transition vers C# pour des projets plus avancés.</span
+                ><span class="lang-en"
+                  >Discovered programming at age 10 with Visual Basic. Created
+                  small programs and graphical interfaces. Transitioned to C#
+                  for more advanced projects.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="experience-item">
+            <div class="experience-date">2019 — 2020</div>
+            <div class="experience-content">
+              <h3>
+                <span class="lang-fr">Exploration & Diversification</span
+                ><span class="lang-en">Exploration & Diversification</span>
+              </h3>
+              <p class="company">
+                <span class="lang-fr">Projets Personnels</span
+                ><span class="lang-en">Personal Projects</span>
+              </p>
+              <p>
+                <span class="lang-fr"
+                  >Premiers projets : Frost-Antivirus, scripts automatisation.
+                  Apprentissage de Java, Python et les bases du
+                  développement.</span
+                ><span class="lang-en"
+                  >First projects: Frost-Antivirus, automation scripts. Learning
+                  Java, Python and development fundamentals.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="experience-item">
+            <div class="experience-date">2020 — 2023</div>
+            <div class="experience-content">
+              <h3>Modding Minecraft</h3>
+              <p class="company">CurseForge & Modrinth</p>
+              <p>
+                <span class="lang-fr"
+                  >Création de mods populaires avec 150K+ téléchargements.
+                  Maîtrise de Java, Forge, Gradle et le développement de
+                  plugins.</span
+                ><span class="lang-en"
+                  >Created popular mods with 150K+ downloads. Mastered Java,
+                  Forge, Gradle and plugin development.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="experience-item">
+            <div class="experience-date">2021 — 2025</div>
+            <div class="experience-content">
+              <h3>
+                <span class="lang-fr">Développement Discord Bots</span
+                ><span class="lang-en">Discord Bot Development</span>
+              </h3>
+              <p class="company">Discord.js & Node.js</p>
+              <p>
+                <span class="lang-fr"
+                  >Création de bots Discord complexes (EcoleDirecte Bot,
+                  ProjectsManager, Stocks-BOT). Automatisation et intégration de
+                  services tiers.</span
+                ><span class="lang-en"
+                  >Created complex Discord bots (EcoleDirecte Bot,
+                  ProjectsManager, Stocks-BOT). Automation and third-party
+                  service integration.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="experience-item">
+            <div class="experience-date">
+              <span class="lang-fr">2023 — Présent</span
+              ><span class="lang-en">2023 — Present</span>
+            </div>
+            <div class="experience-content">
+              <h3>
+                <span class="lang-fr">Développeur Full-Stack & Go</span
+                ><span class="lang-en">Full-Stack & Go Developer</span>
+              </h3>
+              <p class="company">
+                <span class="lang-fr">Projets SaaS & Open Source</span
+                ><span class="lang-en">SaaS & Open Source Projects</span>
+              </p>
+              <p>
+                <span class="lang-fr"
+                  >Transition vers Go pour les APIs. Création de SoundTales
+                  (SaaS Spotify), bibliothèques open-source, et applications web
+                  modernes avec Next.js.</span
+                ><span class="lang-en"
+                  >Transitioned to Go for APIs. Created SoundTales (Spotify
+                  SaaS), open-source libraries, and modern web applications with
+                  Next.js.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="experience-item" style="border-bottom: none">
+            <div class="experience-date">
+              <span class="lang-fr">2025 — Présent</span
+              ><span class="lang-en">2025 — Present</span>
+            </div>
+            <div class="experience-content">
+              <h3>
+                <span class="lang-fr">Étudiant EFREI Paris</span
+                ><span class="lang-en">EFREI Paris Student</span>
+              </h3>
+              <p class="company">Software Engineering</p>
+              <p>
+                <span class="lang-fr"
+                  >Formation en ingénierie logicielle. Projets étudiants comme
+                  MyEFREI Grades. Approfondissement des compétences en
+                  architecture logicielle.</span
+                ><span class="lang-en"
+                  >Software engineering education. Student projects like MyEFREI
+                  Grades. Deepening skills in software architecture.</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Expertise</span>
+          <h2 class="section-title">
+            <span class="lang-fr">Compétences Techniques</span
+            ><span class="lang-en">Technical Skills</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Des langages bas niveau aux frameworks modernes, je maîtrise un
+              large éventail de technologies.</span
+            ><span class="lang-en"
+              >From low-level languages to modern frameworks, I master a wide
+              range of technologies.</span
+            >
+          </p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon">🔧</div>
+            <h3>Backend & APIs</h3>
+            <p>
+              <span class="lang-fr"
+                >Création d'API performantes, clients HTTP, rétro-ingénierie de
+                services privés.</span
+              ><span class="lang-en"
+                >Building performant APIs, HTTP clients, reverse-engineering of
+                private services.</span
+              >
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Go</span>
+              <span class="skill-tag">Gin-Gonic</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">REST API</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Frontend & Desktop</h3>
+            <p>
+              <span class="lang-fr"
+                >Applications de bureau modernes avec Electron et interfaces
+                React adaptatives.</span
+              ><span class="lang-en"
+                >Modern desktop applications with Electron and responsive React
+                interfaces.</span
+              >
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Next.js</span>
+              <span class="skill-tag">Electron</span>
+              <span class="skill-tag">Tailwind CSS</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🎮</div>
+            <h3>Game Development</h3>
+            <p>
+              <span class="lang-fr"
+                >Modding Minecraft avec des mods téléchargés par des dizaines de
+                milliers de joueurs.</span
+              ><span class="lang-en"
+                >Minecraft modding with mods downloaded by tens of thousands of
+                players.</span
+              >
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Minecraft Forge</span>
+              <span class="skill-tag">Gradle</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🗄️</div>
+            <h3>
+              <span class="lang-fr">Base de données</span
+              ><span class="lang-en">Database</span>
+            </h3>
+            <p>
+              <span class="lang-fr"
+                >Gestion et modélisation de données avec MongoDB et des systèmes
+                SQL.</span
+              ><span class="lang-en"
+                >Data management and modeling with MongoDB and SQL
+                systems.</span
+              >
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">Redis</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🚀</div>
+            <h3>DevOps</h3>
+            <p>
+              <span class="lang-fr"
+                >Déploiement, conteneurisation et surveillance d'applications en
+                production.</span
+              ><span class="lang-en"
+                >Deployment, containerization and monitoring of applications in
+                production.</span
+              >
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Nginx</span>
+              <span class="skill-tag">New Relic</span>
+              <span class="skill-tag">Sentry</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🔌</div>
+            <h3>
+              <span class="lang-fr">Intégrations</span
+              ><span class="lang-en">Integrations</span>
+            </h3>
+            <p>
+              <span class="lang-fr"
+                >Connexion à des services tiers : Spotify, PlayStation, Discord,
+                Stripe...</span
+              ><span class="lang-en"
+                >Connection to third-party services: Spotify, PlayStation,
+                Discord, Stripe...</span
+              >
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Spotify API</span>
+              <span class="skill-tag">Discord.js</span>
+              <span class="skill-tag">Stripe</span>
+              <span class="skill-tag">OAuth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience Section -->
+    <section id="work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge"
+            ><span class="lang-fr">Carrière</span
+            ><span class="lang-en">Career</span></span
+          >
+          <h2 class="section-title">
+            <span class="lang-fr">Expériences Professionnelles</span
+            ><span class="lang-en">Work Experience</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >De la librairie au développement freelance, des expériences
+              variées qui m'ont forgé.</span
+            ><span class="lang-en"
+              >From bookstore to freelance development, diverse experiences that
+              shaped me.</span
+            >
+          </p>
+        </div>
+        <div class="pro-experience-grid">
+          <!-- Fiverr -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <img
+                src="https://cdn.worldvectorlogo.com/logos/fiverr-1.svg"
+                alt="Fiverr"
+                class="pro-card-logo"
+              />
+              <div class="pro-card-info">
+                <h3>
+                  <span class="lang-fr">Ingénieur Full Stack</span
+                  ><span class="lang-en">Full Stack Engineer</span>
+                </h3>
+                <a
+                  href="https://fr.fiverr.com/frostbrekerdev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pro-card-company"
+                  >Fiverr · <span class="lang-fr">Indépendant</span
+                  ><span class="lang-en">Independent</span></a
+                >
+                <div class="pro-card-meta">
+                  <span class="pro-card-badge type">Freelance</span>
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">Août 2022 — Présent</span
+                    ><span class="lang-en">Aug 2022 — Present</span></span
+                  >
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">À distance</span
+                    ><span class="lang-en">Remote</span></span
+                  >
+                </div>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Développeur freelance spécialisé dans la création de bots
+                Discord sur-mesure. Automatisation, systèmes de rôles,
+                mini-jeux, intégration APIs externes (Spotify, Twitch, YouTube).
+                Transformer une idée en outil fonctionnel et évolutif.</span
+              ><span class="lang-en"
+                >Freelance developer specialized in creating custom Discord
+                bots. Automation, role systems, mini-games, external API
+                integration (Spotify, Twitch, YouTube). Transforming ideas into
+                functional and scalable tools.</span
+              >
+            </p>
+            <div class="pro-card-skills">
+              <span class="pro-card-skill">Node.js</span>
+              <span class="pro-card-skill">Discord.js</span>
+              <span class="pro-card-skill">APIs</span>
+              <span class="pro-card-skill">MongoDB</span>
+            </div>
+          </div>
+
+          <!-- Mots en Lignes - Responsable -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <img
+                src="https://motsenlignes.com/wp-content/uploads/2023/02/Logo-MEL-2.svg"
+                alt="Librairie"
+                class="pro-card-logo"
+              />
+              <div class="pro-card-info">
+                <h3>
+                  <span class="lang-fr">Responsable Événements</span
+                  ><span class="lang-en">Events Manager</span>
+                </h3>
+                <a
+                  href="https://motsenlignes.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pro-card-company"
+                  ><span class="lang-fr">Librairie Mots en Lignes</span
+                  ><span class="lang-en">Mots en Lignes Bookstore</span></a
+                >
+                <div class="pro-card-meta">
+                  <span class="pro-card-badge type">Freelance</span>
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">Sept. 2025 — Présent</span
+                    ><span class="lang-en">Sep 2025 — Present</span></span
+                  >
+                  <span class="pro-card-badge">Courbevoie</span>
+                </div>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Gestion de magasin et organisation d'événements littéraires.
+                Analyse de données statistiques pour optimiser les performances
+                commerciales.</span
+              ><span class="lang-en"
+                >Store management and literary event organization. Statistical
+                data analysis to optimize commercial performance.</span
+              >
+            </p>
+            <div class="pro-card-skills">
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Gestion</span
+                ><span class="lang-en">Management</span></span
+              >
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Événementiel</span
+                ><span class="lang-en">Events</span></span
+              >
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Analyse de données</span
+                ><span class="lang-en">Data Analysis</span></span
+              >
+            </div>
+          </div>
+
+          <!-- Mots en Lignes - Vendeur -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <img
+                src="https://motsenlignes.com/wp-content/uploads/2023/02/Logo-MEL-2.svg"
+                alt="Librairie"
+                class="pro-card-logo"
+              />
+              <div class="pro-card-info">
+                <h3>
+                  <span class="lang-fr">Vendeur</span
+                  ><span class="lang-en">Sales Associate</span>
+                </h3>
+                <a
+                  href="https://motsenlignes.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pro-card-company"
+                  ><span class="lang-fr">Librairie Mots en Lignes</span
+                  ><span class="lang-en">Mots en Lignes Bookstore</span></a
+                >
+                <div class="pro-card-meta">
+                  <span class="pro-card-badge type">CDI</span>
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">Déc. 2021 — Sept. 2025</span
+                    ><span class="lang-en">Dec 2021 — Sep 2025</span></span
+                  >
+                  <span class="pro-card-badge">Courbevoie</span>
+                </div>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >3 ans et 10 mois en tant que vendeur. Gestion de la caisse,
+                conseil clientèle, mise en rayon. Développement de compétences
+                analytiques et relationnelles.</span
+              ><span class="lang-en"
+                >3 years and 10 months as sales associate. Cash register
+                management, customer advisory, shelf stocking. Development of
+                analytical and interpersonal skills.</span
+              >
+            </p>
+            <div class="pro-card-skills">
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Vente</span
+                ><span class="lang-en">Sales</span></span
+              >
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Caisse</span
+                ><span class="lang-en">Cash Register</span></span
+              >
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Conseil client</span
+                ><span class="lang-en">Customer Service</span></span
+              >
+            </div>
+          </div>
+
+          <!-- I-TRACING -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <img
+                src="https://i-tracing.com/app/uploads/2024/02/Favicon-I-TRACING.png"
+                alt="I-TRACING"
+                class="pro-card-logo"
+              />
+              <div class="pro-card-info">
+                <h3>
+                  <span class="lang-fr">Stagiaire Data & ML</span
+                  ><span class="lang-en">Data & ML Intern</span>
+                </h3>
+                <a
+                  href="https://www.i-tracing.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pro-card-company"
+                  >I-TRACING</a
+                >
+                <div class="pro-card-meta">
+                  <span class="pro-card-badge type"
+                    ><span class="lang-fr">Stage</span
+                    ><span class="lang-en">Internship</span></span
+                  >
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">Juin 2023</span
+                    ><span class="lang-en">Jun 2023</span></span
+                  >
+                  <span class="pro-card-badge">Courbevoie</span>
+                </div>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Stage en visualisation de données et Machine Learning pour
+                LVMH. Développement de modèles prédictifs, analyse de données et
+                création de dashboards interactifs.</span
+              ><span class="lang-en"
+                >Data visualization and Machine Learning internship for LVMH.
+                Development of predictive models, data analysis and creation of
+                interactive dashboards.</span
+              >
+            </p>
+            <div class="pro-card-skills">
+              <span class="pro-card-skill">Python</span>
+              <span class="pro-card-skill">TensorFlow</span>
+              <span class="pro-card-skill">Keras</span>
+              <span class="pro-card-skill">Machine Learning</span>
+            </div>
+          </div>
+
+          <!-- Orange Business -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Orange_logo.svg/1200px-Orange_logo.svg.png"
+                alt="Orange"
+                class="pro-card-logo"
+              />
+              <div class="pro-card-info">
+                <h3>
+                  <span class="lang-fr">Stagiaire Observation</span
+                  ><span class="lang-en">Observation Intern</span>
+                </h3>
+                <a
+                  href="https://www.orange-business.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pro-card-company"
+                  >Orange Business Services</a
+                >
+                <div class="pro-card-meta">
+                  <span class="pro-card-badge type"
+                    ><span class="lang-fr">Stage</span
+                    ><span class="lang-en">Internship</span></span
+                  >
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">Janv. 2022</span
+                    ><span class="lang-en">Jan 2022</span></span
+                  >
+                  <span class="pro-card-badge">Courbevoie</span>
+                </div>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Stage d'observation au sein d'Orange Business Services.
+                Découverte du monde de l'entreprise et des métiers du
+                numérique.</span
+              ><span class="lang-en"
+                >Observation internship at Orange Business Services. Discovery
+                of the corporate world and digital professions.</span
+              >
+            </p>
+            <div class="pro-card-skills">
+              <span class="pro-card-skill">Observation</span>
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Entreprise</span
+                ><span class="lang-en">Business</span></span
+              >
+            </div>
+          </div>
+
+          <!-- Idento -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <img
+                src="https://i-tracing.com/app/uploads/2024/02/Favicon-I-TRACING.png"
+                alt="I-TRACING"
+                class="pro-card-logo"
+              />
+              <div class="pro-card-info">
+                <h3>
+                  <span class="lang-fr">Stagiaire Clé FIDO2</span
+                  ><span class="lang-en">FIDO2 Key Intern</span>
+                </h3>
+                <a
+                  href="https://www.i-tracing.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pro-card-company"
+                  >I-TRACING</a
+                >
+                <div class="pro-card-meta">
+                  <span class="pro-card-badge type"
+                    ><span class="lang-fr">Stage</span
+                    ><span class="lang-en">Internship</span></span
+                  >
+                  <span class="pro-card-badge"
+                    ><span class="lang-fr">Janv. 2021</span
+                    ><span class="lang-en">Jan 2021</span></span
+                  >
+                  <span class="pro-card-badge">Asnières-sur-Seine</span>
+                </div>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Découverte des clés de sécurité FIDO2 et de l'authentification
+                sans mot de passe. Introduction à la cybersécurité et aux
+                standards d'authentification moderne.</span
+              ><span class="lang-en"
+                >Discovery of FIDO2 security keys and passwordless
+                authentication. Introduction to cybersecurity and modern
+                authentication standards.</span
+              >
+            </p>
+            <div class="pro-card-skills">
+              <span class="pro-card-skill">FIDO2</span>
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Sécurité</span
+                ><span class="lang-en">Security</span></span
+              >
+              <span class="pro-card-skill"
+                ><span class="lang-fr">Programmation</span
+                ><span class="lang-en">Programming</span></span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge"
+            ><span class="lang-fr">Formation</span
+            ><span class="lang-en">Education</span></span
+          >
+          <h2 class="section-title">
+            <span class="lang-fr">Parcours Académique</span
+            ><span class="lang-en">Academic Background</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >De la prépa ingénieur au baccalauréat technologique.</span
+            ><span class="lang-en"
+              >From engineering prep school to technological
+              baccalaureate.</span
+            >
+          </p>
+        </div>
+        <div class="education-grid">
+          <!-- EFREI -->
+          <div class="education-card">
+            <img
+              src="https://prepeersstorage.blob.core.windows.net/academic/1_1001_logo_38e7d083-9e91-4a19-92e2-5908719259cc.png?sp=r&st=2025-01-30T23:00:00Z&se=2026-01-31T04:06:31Z&spr=https&sv=2022-11-02&sr=c&sig=Mm5p4fZa8%2F4%2BFA04dmK5p259BIm5Y9rzEDR8GPPJTWY%3D"
+              alt="EFREI"
+              class="education-logo"
+              onerror="
+                this.src =
+                  'https://cdn-icons-png.flaticon.com/512/3976/3976625.png'
+              "
+            />
+            <h3>EFREI Paris</h3>
+            <div class="degree">
+              <span class="lang-fr">Classes Préparatoires (CPGE)</span
+              ><span class="lang-en">Preparatory Classes (CPGE)</span>
+            </div>
+            <div class="dates">
+              <span class="lang-fr">Sept. 2025 — Juin 2027</span
+              ><span class="lang-en">Sep 2025 — Jun 2027</span>
+            </div>
+            <p
+              style="
+                font-size: 0.875rem;
+                color: hsl(var(--muted-foreground));
+                margin-top: 0.5rem;
+              "
+            >
+              <span class="lang-fr"
+                >Grande école du numérique. Formation en ingénierie logicielle,
+                mathématiques et sciences informatiques.</span
+              ><span class="lang-en"
+                >Leading digital engineering school. Training in software
+                engineering, mathematics and computer science.</span
+              >
+            </p>
+          </div>
+
+          <!-- Lycée Saint-Nicolas -->
+          <div class="education-card">
+            <img
+              src="https://lh5.googleusercontent.com/proxy/xheso75lSG-Fsrntkc4gD6dFUJUQGpIYTqLWkaiQOVU4QwD8Pz2ltIs1MzJvgDhIR-hW6D38DPxfKS48g7vLrEekScXMl6yHBxlNfs-XlTPbYh8UKphFz750mGgssselu718LYIN4fSruGdUBxA"
+              alt="Lycée"
+              class="education-logo"
+              onerror="
+                this.src =
+                  'https://cdn-icons-png.flaticon.com/512/3976/3976625.png'
+              "
+            />
+            <h3>Lycée Saint-Nicolas Paris</h3>
+            <div class="degree">Bac STI2D</div>
+            <div class="dates">
+              <span class="lang-fr">Sept. 2022 — Juin 2025</span
+              ><span class="lang-en">Sep 2022 — Jun 2025</span>
+            </div>
+            <span class="mention"
+              ><span class="lang-fr">Mention Bien</span
+              ><span class="lang-en">With Honors</span></span
+            >
+            <span class="mention">15.45</span>
+            <p
+              style="
+                font-size: 0.8rem;
+                color: hsl(var(--muted-foreground));
+                margin-top: 0.75rem;
+              "
+            >
+              <span class="lang-fr"
+                >Membre du Conseil de la Vie Lycéenne (CVL)</span
+              ><span class="lang-en">Member of the School Council (CVL)</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source Section -->
+    <section id="open-source">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Contributions</span>
+          <h2 class="section-title">
+            <span class="lang-fr">Bibliothèques Open Source</span
+            ><span class="lang-en">Open Source Libraries</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Packages Go publiés et maintenus pour la communauté.</span
+            ><span class="lang-en"
+              >Go packages published and maintained for the community.</span
+            >
+          </p>
+        </div>
+        <div class="opensource-grid">
+          <div class="opensource-card">
+            <div class="opensource-header">
+              <div class="opensource-icon">📦</div>
+              <div>
+                <h3>spotify-private-api</h3>
+                <span class="opensource-lang">Go</span>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Client Go pour l'API privée de Spotify. Accès à des données non
+                disponibles via l'API officielle.</span
+              ><span class="lang-en"
+                >Go client for Spotify's private API. Access to data not
+                available via the official API.</span
+              >
+            </p>
+            <div class="opensource-footer">
+              <a
+                href="https://github.com/FrostBreker/spotify-private-api"
+                target="_blank"
+                class="opensource-link"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+                <span class="lang-fr">Voir sur GitHub</span
+                ><span class="lang-en">View on GitHub</span>
+              </a>
+              <a
+                href="https://github.com/FrostBreker/spotify-private-api"
+                target="_blank"
+                class="github-stars-badge"
+              >
+                <svg viewBox="0 0 16 16">
+                  <path
+                    d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+                  />
+                </svg>
+                <span class="stars-count">—</span>
+              </a>
+            </div>
+          </div>
+          <div class="opensource-card">
+            <div class="opensource-header">
+              <div class="opensource-icon">📦</div>
+              <div>
+                <h3>go-playstation-api</h3>
+                <span class="opensource-lang">Go</span>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Client Go pour l'API PlayStation. Récupération programmatique
+                des données utilisateur et des jeux.</span
+              ><span class="lang-en"
+                >Go client for the PlayStation API. Programmatic retrieval of
+                user data and games.</span
+              >
+            </p>
+            <div class="opensource-footer">
+              <a
+                href="https://github.com/FrostBreker/go-playstation-api"
+                target="_blank"
+                class="opensource-link"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+                <span class="lang-fr">Voir sur GitHub</span
+                ><span class="lang-en">View on GitHub</span>
+              </a>
+              <a
+                href="https://github.com/FrostBreker/go-playstation-api"
+                target="_blank"
+                class="github-stars-badge"
+              >
+                <svg viewBox="0 0 16 16">
+                  <path
+                    d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+                  />
+                </svg>
+                <span class="stars-count">—</span>
+              </a>
+            </div>
+          </div>
+          <div class="opensource-card">
+            <div class="opensource-header">
+              <div class="opensource-icon">📦</div>
+              <div>
+                <h3>yfinance-api</h3>
+                <span class="opensource-lang">Go</span>
+              </div>
+            </div>
+            <p>
+              <span class="lang-fr"
+                >Bibliothèque Go pour accéder aux données financières Yahoo
+                Finance. Cours d'actions et historiques.</span
+              ><span class="lang-en"
+                >Go library to access Yahoo Finance data. Stock prices and
+                historical data.</span
+              >
+            </p>
+            <div class="opensource-footer">
+              <a
+                href="https://github.com/FrostBreker/yfinance-api"
+                target="_blank"
+                class="opensource-link"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+                <span class="lang-fr">Voir sur GitHub</span
+                ><span class="lang-en">View on GitHub</span>
+              </a>
+              <a
+                href="https://github.com/FrostBreker/yfinance-api"
+                target="_blank"
+                class="github-stars-badge"
+              >
+                <svg viewBox="0 0 16 16">
+                  <path
+                    d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+                  />
+                </svg>
+                <span class="stars-count">—</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Portfolio</span>
+          <h2 class="section-title">
+            <span class="lang-fr">Projets Sélectionnés</span
+            ><span class="lang-en">Selected Projects</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Des projets concrets, utilisés par de vrais utilisateurs, pas
+              juste des tutoriels.</span
+            ><span class="lang-en"
+              >Real projects, used by real users, not just tutorials.</span
+            >
+          </p>
+        </div>
+        <div class="projects-grid">
+          <!-- Featured Project -->
+          <div class="project-card featured">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status archived"
+                  ><span class="lang-fr">Abandonné</span
+                  ><span class="lang-en">Abandoned</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Déc. 2022 — Avr. 2025</span
+                  ><span class="lang-en">Dec 2022 — Apr 2025</span></span
+                >
+              </div>
+              <div class="project-title">
+                <img
+                  src="https://soundtales.fr/_next/static/media/logo512.2e5bdb88.png"
+                  alt="Soundtales-logo"
+                  class="mod-logo"
+                />
+                <h3>
+                  SoundTales — <span class="lang-fr">Analyse Spotify</span
+                  ><span class="lang-en">Spotify Analytics</span>
+                </h3>
+              </div>
+              <p>
+                <span class="lang-fr"
+                  >Plateforme SaaS complète pour analyser ses statistiques
+                  Spotify : top artistes, morceaux, genres, temps d'écoute,
+                  comparaisons entre périodes, playlists personnalisées et
+                  partage social. Projet abandonné suite au refus de validation
+                  par Spotify.</span
+                ><span class="lang-en"
+                  >Complete SaaS platform to analyze Spotify statistics: top
+                  artists, tracks, genres, listening time, period comparisons,
+                  personalized playlists and social sharing. Project abandoned
+                  after Spotify validation rejection.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>Go</span>
+                <span>Next.js</span>
+                <span>MongoDB</span>
+                <span>Stripe</span>
+                <span>Docker</span>
+              </div>
+              <a
+                href="https://soundtales.fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span class="lang-fr">Voir le site →</span
+                ><span class="lang-en">View site →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- AeroBrowser -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status active"
+                  ><span class="lang-fr">Actif</span
+                  ><span class="lang-en">Active</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Mars 2023 — Déc. 2023</span
+                  ><span class="lang-en">Mar 2023 — Dec 2023</span></span
+                >
+              </div>
+              <div class="project-title">
+                <img
+                  src="https://icons.veryicon.com/png/o/miscellaneous/base-icon-library-1/internet-54.png"
+                  alt="Aerobrowser icon"
+                  class="mod-logo"
+                />
+                <h3>AeroBrowser</h3>
+              </div>
+              <p>
+                <span class="lang-fr"
+                  >Navigateur web léger et rapide avec Electron et React.
+                  Interface épurée, navigation multi-onglets, gestion des
+                  favoris.</span
+                ><span class="lang-en"
+                  >Lightweight and fast web browser with Electron and React.
+                  Clean interface, multi-tab navigation, bookmark
+                  management.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>Electron</span>
+                <span>React</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/FrostBreker/AeroBrowser"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  <span class="lang-fr">Voir sur GitHub →</span
+                  ><span class="lang-en">View on GitHub →</span>
+                </a>
+                <a
+                  href="https://github.com/FrostBreker/AeroBrowser"
+                  target="_blank"
+                  class="github-stars-badge"
+                >
+                  <svg viewBox="0 0 16 16">
+                    <path
+                      d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+                    />
+                  </svg>
+                  <span class="stars-count">—</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status active"
+                  ><span class="lang-fr">Actif</span
+                  ><span class="lang-en">Active</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Avr. 2020 — Juin 2023</span
+                  ><span class="lang-en">Apr 2020 — Jun 2023</span></span
+                >
+              </div>
+              <div class="project-title">
+                <img
+                  src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Homepage_Gameplay-Trailer_MC-OV-logo_300x300.png"
+                  alt="Minecraft logo"
+                  class="mod-logo"
+                />
+                <h3>Minecraft Mods</h3>
+              </div>
+              <p>
+                <span class="lang-fr"
+                  >Trails & Tales Backport (75K+ téléchargements) et
+                  NetherUpdate Netherite (70K+ téléchargements). Rétroportage
+                  des nouvelles versions vers les anciennes.</span
+                ><span class="lang-en"
+                  >Trails & Tales Backport (75K+ downloads) and NetherUpdate
+                  Netherite (70K+ downloads). Backporting new versions to older
+                  ones.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>Java</span>
+                <span>Forge</span>
+                <span>Gradle</span>
+              </div>
+              <a
+                href="https://github.com/FrostBreker/OneTwentyBackport"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span class="lang-fr">Voir sur GitHub →</span
+                ><span class="lang-en">View on GitHub →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- process-payments -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status archived"
+                  ><span class="lang-fr">Archivé</span
+                  ><span class="lang-en">Archived</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Projet Vidéo</span
+                  ><span class="lang-en">Video Project</span></span
+                >
+              </div>
+              <div class="project-title">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/1019/1019607.png"
+                  alt="Payment icon"
+                  class="mod-logo"
+                />
+                <h3>process-payments</h3>
+              </div>
+              <p>
+                <span class="lang-fr"
+                  >Projet démonstratif pour une vidéo YouTube. Application Go
+                  illustrant l'intégration de paiements avec Stripe et
+                  PayPal.</span
+                ><span class="lang-en"
+                  >Demo project for a YouTube video. Go application illustrating
+                  payment integration with Stripe and PayPal.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>Go</span>
+                <span>Stripe</span>
+                <span>Payments</span>
+              </div>
+              <a
+                href="https://github.com/FrostBreker/process-payments"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span class="lang-fr">Voir sur GitHub →</span
+                ><span class="lang-en">View on GitHub →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- me-in-future -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status archived"
+                  ><span class="lang-fr">Archivé</span
+                  ><span class="lang-en">Archived</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Projet Fun</span
+                  ><span class="lang-en">Fun Project</span></span
+                >
+              </div>
+              <div class="project-title">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/3048/3048127.png"
+                  alt="AI future icon"
+                  class="mod-logo"
+                />
+                <h3>me-in-future</h3>
+              </div>
+              <p>
+                <span class="lang-fr"
+                  >Application web interactive utilisant l'IA pour prédire votre
+                  futur. Répondez à un questionnaire personnalisé et découvrez
+                  ce que l'IA imagine pour vous dans le futur.</span
+                ><span class="lang-en"
+                  >Interactive web application using AI to predict your future.
+                  Answer a personalized questionnaire and discover what AI
+                  imagines for you in the future.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>JavaScript</span>
+                <span>AI</span>
+                <span>Web App</span>
+              </div>
+              <a
+                href="https://github.com/FrostBreker/me-in-future"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span class="lang-fr">Voir sur GitHub →</span
+                ><span class="lang-en">View on GitHub →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Projects Category -->
+        <div class="section-header">
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <span class="section-badge"
+            ><span class="lang-fr">Projet étudiant</span
+            ><span class="lang-en">Student Project</span></span
+          >
+          <h2 class="section-title">
+            <span class="lang-fr">Projets Étudiants</span
+            ><span class="lang-en">Student Projects</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Applications développées dans le cadre de mes études.</span
+            ><span class="lang-en"
+              >Applications developed as part of my studies.</span
+            >
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- MyEFREI Grades -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status active"
+                  ><span class="lang-fr">Actif</span
+                  ><span class="lang-en">Active</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Projet étudiant</span
+                  ><span class="lang-en">Student project</span></span
+                >
+              </div>
+              <h3>MyEFREI Grades</h3>
+              <p>
+                <span class="lang-fr"
+                  >Application web permettant aux étudiants de suivre leurs
+                  notes, moyennes et ECTS par semestre, avec connexion sécurisée
+                  (OAuth Google) et templates d'année S1/S2.</span
+                ><span class="lang-en"
+                  >Web application allowing students to track their grades,
+                  averages and ECTS per semester, with secure login (OAuth
+                  Google) and S1/S2 year templates.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>Next.js</span>
+                <span>Tailwind CSS</span>
+                <span>NextAuth.js</span>
+                <span>MongoDB</span>
+              </div>
+              <a
+                href="https://grades.genivo.fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span class="lang-fr">Voir le site →</span
+                ><span class="lang-en">View site →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- EcoleDirecte Bot -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-status archived"
+                  ><span class="lang-fr">Archivé</span
+                  ><span class="lang-en">Archived</span></span
+                >
+                <span class="project-date"
+                  ><span class="lang-fr">Sept. 2021 — Janv. 2023</span
+                  ><span class="lang-en">Sep 2021 — Jan 2023</span></span
+                >
+              </div>
+              <div class="project-title">
+                <img
+                  src="https://zupimages.net/up/26/04/gbzx.png"
+                  alt="EDBot logo"
+                  class="mod-logo"
+                />
+                <h3>EcoleDirecte BOT</h3>
+              </div>
+              <p>
+                <span class="lang-fr"
+                  >Bot Discord centralisant les informations scolaires depuis
+                  EcoleDirecte : notifications de devoirs, notes, absences,
+                  retards et cours modifiés.</span
+                ><span class="lang-en"
+                  >Discord bot centralizing school information from
+                  EcoleDirecte: homework notifications, grades, absences,
+                  tardiness and modified classes.</span
+                >
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech">
+                <span>Node.js</span>
+                <span>Discord.js</span>
+                <span>MongoDB</span>
+              </div>
+              <a
+                href="https://github.com/FrostBreker/EDBotV3"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                <span class="lang-fr">Voir sur GitHub →</span
+                ><span class="lang-en">View on GitHub →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minecraft Mods Section -->
+    <section id="mods">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Minecraft Modding</span>
+          <h2 class="section-title">Mods Minecraft</h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Découvrez mes mods les plus populaires pour Minecraft avec des
+              milliers de téléchargements.</span
+            ><span class="lang-en"
+              >Discover my most popular Minecraft mods with thousands of
+              downloads.</span
+            >
+          </p>
+        </div>
+
+        <div class="mods-grid">
+          <!-- Trails & Tales Backport -->
+          <div class="mod-card">
+            <div class="mod-header">
+              <img
+                src="https://media.forgecdn.net/avatars/thumbnails/772/992/64/64/638113718130394386.png"
+                alt="Trails & Tales Backport"
+                class="mod-logo"
+              />
+              <div class="mod-content">
+                <h3>Trails & Tales Backport</h3>
+                <p>
+                  <span class="lang-fr"
+                    >Rétroportage complet de la mise à jour Trails & Tales
+                    (1.20) vers les versions antérieures de Minecraft. Inclut
+                    tous les nouveaux blocs, objets, créatures et
+                    mécaniques.</span
+                  ><span class="lang-en"
+                    >Complete backport of the Trails & Tales update (1.20) to
+                    older Minecraft versions. Includes all new blocks, items,
+                    creatures and mechanics.</span
+                  >
+                </p>
+                <div class="mod-stats">
+                  <div class="mod-stat">
+                    <span class="lang-fr">📥 75K+ téléchargements</span
+                    ><span class="lang-en">📥 75K+ downloads</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mod-footer">
+              <div class="mod-links">
+                <a
+                  href="https://modrinth.com/mod/trailstales-backport"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mod-link"
+                  >Modrinth</a
+                >
+                <a
+                  href="https://www.curseforge.com/minecraft/mc-mods/onetwenty-1-20-backport"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mod-link"
+                  >CurseForge</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Netherupdate Netherite -->
+          <div class="mod-card">
+            <div class="mod-header">
+              <img
+                src="https://media.forgecdn.net/avatars/thumbnails/269/815/64/64/637243005028373044.png"
+                alt="Netherupdate Netherite"
+                class="mod-logo"
+              />
+              <div class="mod-content">
+                <h3>Netherupdate Netherite</h3>
+                <p>
+                  <span class="lang-fr"
+                    >Rétroportage de la mise à jour Nether et des objets
+                    Netherite vers les versions antérieures. Ajoutez le
+                    Netherite et les nouveautés du Nether à vos mondes
+                    Minecraft.</span
+                  ><span class="lang-en"
+                    >Backport of the Nether update and Netherite items to older
+                    versions. Add Netherite and Nether features to your
+                    Minecraft worlds.</span
+                  >
+                </p>
+                <div class="mod-stats">
+                  <div class="mod-stat">
+                    <span class="lang-fr">📥 70K+ téléchargements</span
+                    ><span class="lang-en">📥 70K+ downloads</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mod-footer">
+              <div class="mod-links">
+                <a
+                  href="https://modrinth.com/mod/netherupdate-netherite"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mod-link"
+                  >Modrinth</a
+                >
+                <a
+                  href="https://www.curseforge.com/minecraft/mc-mods/netherite-1-7-10-1-12-1-14"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mod-link"
+                  >CurseForge</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platforms Links -->
+        <div class="mods-platforms">
+          <div class="mods-platforms-title">
+            <span class="lang-fr">Découvrez plus de mods</span
+            ><span class="lang-en">Discover more mods</span>
+          </div>
+          <div class="mods-platforms-links">
+            <a
+              href="https://www.curseforge.com/members/frostbreker/projects"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="platform-link"
+            >
+              <span>🔥</span>
+              CurseForge - <span class="lang-fr">Tous les mods</span
+              ><span class="lang-en">All mods</span>
+            </a>
+            <a
+              href="https://modrinth.com/user/FrostBreker"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="platform-link"
+            >
+              <span>🌙</span>
+              Modrinth - <span class="lang-fr">Profil</span
+              ><span class="lang-en">Profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-section">
+          <span class="section-badge">Contact</span>
+          <h2 class="section-title">
+            <span class="lang-fr">Travaillons ensemble</span
+            ><span class="lang-en">Let's work together</span>
+          </h2>
+          <p class="section-description">
+            <span class="lang-fr"
+              >Intéressé par une collaboration ou un projet ? N'hésitez pas à me
+              contacter.</span
+            ><span class="lang-en"
+              >Interested in a collaboration or a project? Feel free to contact
+              me.</span
+            >
+          </p>
+          <div class="contact-links">
+            <a
+              href="https://github.com/FrostBreker"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                />
+              </svg>
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/donatien-faraut"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              LinkedIn
+            </a>
+            <a href="mailto:donatien.faraut@efrei.net" class="btn btn-outline">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>
+          &copy; <span id="year"></span> Donatien FARAUT.
+          <span class="lang-fr">Tous droits réservés.</span
+          ><span class="lang-en">All rights reserved.</span>
+          — Paris, France
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Language toggle system
+      const btnFr = document.getElementById("btn-fr");
+      const btnEn = document.getElementById("btn-en");
+
+      function setLanguage(lang) {
+        document.body.classList.remove("lang-fr", "lang-en");
+        document.body.classList.add("lang-" + lang);
+        document.documentElement.lang = lang;
+        btnFr.classList.toggle("active", lang === "fr");
+        btnEn.classList.toggle("active", lang === "en");
+        localStorage.setItem("lang", lang);
+      }
+
+      btnFr.addEventListener("click", () => setLanguage("fr"));
+      btnEn.addEventListener("click", () => setLanguage("en"));
+
+      // Load saved language preference
+      const savedLang = localStorage.getItem("lang") || "fr";
+      setLanguage(savedLang);
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Fetch GitHub stars dynamically with fallback values
+      const reposWithFallback = {
+        "spotify-private-api": 10,
+        "go-playstation-api": 1,
+        "yfinance-api": 2,
+        AeroBrowser: 7,
+      };
+
+      Object.entries(reposWithFallback).forEach(([repo, fallbackStars]) => {
+        const badges = document.querySelectorAll(
+          `a[href="https://github.com/FrostBreker/${repo}"].github-stars-badge .stars-count`,
+        );
+
+        fetch(`https://api.github.com/repos/FrostBreker/${repo}`)
+          .then((res) => {
+            if (!res.ok) throw new Error("API error");
+            return res.json();
+          })
+          .then((data) => {
+            badges.forEach((badge) => {
+              badge.textContent = data.stargazers_count ?? fallbackStars;
+            });
+          })
+          .catch(() => {
+            // Si l'API échoue, utiliser les valeurs fallback
+            badges.forEach((badge) => {
+              badge.textContent = fallbackStars;
+            });
+          });
+      });
+    </script>
+  </body>
+</html>
